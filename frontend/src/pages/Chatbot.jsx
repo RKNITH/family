@@ -27,7 +27,7 @@ function Chatbot() {
 
     const handleVoiceInput = () => {
         const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-        recognition.lang = "hi-IN";
+        recognition.lang = "en-US";
         recognition.start();
 
         recognition.onresult = (event) => {
