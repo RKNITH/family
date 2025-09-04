@@ -14,7 +14,9 @@ export const addPerson = async (req, res) => {
 // Get info about a person
 export const aboutPerson = async (req, res) => {
     try {
-        const person = await Person.findOne({ name: req.params.name });
+        // Case-insensitive search using regex
+        const person = await Person.findOne({ name: new RegExp(`^${req.params.name}$`, 'i') });
+
         if (!person) {
             return res.json({ reply: `${req.params.name} database me nahi hai.` });
         }
@@ -38,3 +40,4 @@ export const aboutPerson = async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 };
+
