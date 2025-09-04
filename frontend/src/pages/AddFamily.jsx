@@ -25,7 +25,7 @@ function FamilyForm() {
         };
 
         try {
-            await axios.post("http://localhost:5000/api/person/addPerson", payload);
+            await axios.post("https://family-five-kohl.vercel.app/api/person/addPerson", payload);
             alert(`${form.name} added successfully!`);
             setForm({ name: "", father: "", mother: "", spouse: "", brothers: "", sisters: "", children: "" });
         } catch (err) {

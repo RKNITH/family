@@ -10,7 +10,7 @@ function Chatbot() {
         setMessages((prev) => [...prev, { sender: "user", text: input }]);
 
         try {
-            const { data } = await axios.get(`http://localhost:5000/api/person/about/${input.split(" ")[0]}`);
+            const { data } = await axios.get(`https://family-five-kohl.vercel.app/api/person/about/${input.split(" ")[0]}`);
             setMessages((prev) => [...prev, { sender: "bot", text: data.reply }]);
 
             // audio reply
